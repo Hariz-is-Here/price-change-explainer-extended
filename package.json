@@ -19,7 +19,8 @@
     "test:e2e": "node scripts/e2e.mjs",
     "test:load": "node scripts/load.mjs",
     "backup": "node scripts/backup.mjs",
-    "restore": "node scripts/restore.mjs"
+    "restore": "node scripts/restore.mjs",
+    "eval": "vitest run --config eval/vitest.config.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -14,7 +14,8 @@ ENV NODE_ENV=production \
     NUXT_COMPANY_FILES_DIR=/import/company_files
 WORKDIR /app
 COPY --from=build /app/.output ./.output
-RUN mkdir -p /data && chown node:node /data
+COPY --from=build /app/scripts/backup.mjs /app/scripts/restore.mjs ./scripts/
+RUN ln -s .output/server/node_modules node_modules && mkdir -p /data && chown node:node /data
 USER node
 VOLUME ["/data"]
 EXPOSE 3000
