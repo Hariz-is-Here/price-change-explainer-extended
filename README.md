@@ -23,6 +23,19 @@ Procurement gets asked why a product's price went up and has no quick answer. To
 
 The numbers are worked out by code, never by the AI. The AI only words the reasons, and a checker drops anything it cites that is not in the facts.
 
+## Install on Windows
+
+1. Download `PriceChangeExplainerExtended-Setup-<version>.exe` from the [Releases page](https://github.com/Hariz-is-Here/price-change-explainer-extended/releases) and run it. It installs for your user only, with its own Node runtime. You don't need Node, Python or Docker. If Windows says it protected your PC, click More info, then Run anyway.
+2. Open **Price Change Explainer Extended** from the Start menu. A small window says it is running and the browser opens.
+3. The first run asks for your OpenAI API key (with **Test key**), the two data folders with a **Check** button, or **Use sample data**, and the first administrator. It only shows once and only on this computer.
+4. Keep the small window open while you use it. Close it to stop.
+
+Your database, settings and logs are in `%APPDATA%PriceChangeExplainerExtended`, not in the install folder, so they stay when you update. Uninstalling asks whether to remove them too. The page only answers on this computer (127.0.0.1).
+
+**Demo accounts.** Only when you choose the sample data, three demo accounts are made with the password `Demo password 2027`: `supplier@demo.test` (supplier 100009), `manager@demo.test` (item manager) and `buyer@demo.test` (procurement). A banner shows when you are signed in with one. With your own folders there are no demo accounts, only the administrator you made.
+
+If something goes wrong, the log is in `%APPDATA%PriceChangeExplainerExtendedlogsserver.log`.
+
 ## Run it (production build with Docker)
 
 You need Docker Desktop. From a clean clone:
@@ -39,11 +52,11 @@ docker compose up --build
 
 Open http://localhost:3000, sign in as the administrator and make the other accounts on the Admin page. Data stays in the `app-data` volume between restarts. Health check: http://localhost:3000/api/health.
 
-The Windows installer and the first-run pop-up are described in [DEVELOPING.md](DEVELOPING.md). How to run it day to day, back it up and restore it is in [docs/runbook.md](docs/runbook.md).
+How to build the installer is in [DEVELOPING.md](DEVELOPING.md). How to run it day to day, back it up and restore it is in [docs/runbook.md](docs/runbook.md).
 
 ## Try it with the sample
 
-`sample_data/` holds three products (200001, 200002, 200004) and their items, cut from the company files by `sample_data/make-sample.mjs`. The products kept for the evaluation are never in it. With the sample you can do the whole journey: make a supplier account for supplier 100009, submit a new price for item 100005, approve it as an item manager, then open product 200001 as procurement with the date set after the price starts.
+`sample_data/` holds three products (200001, 200002, 200004) and their items, cut from the company files by `sample_data/make-sample.mjs`. The products kept for the evaluation are never in it. With the sample you can do the whole journey: sign in as the demo supplier, submit a new price for item 100005, approve it as the demo item manager, then open product 200001 as the demo buyer with the date set after the price starts.
 
 ## Demo video
 

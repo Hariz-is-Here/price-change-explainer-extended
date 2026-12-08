@@ -42,13 +42,13 @@ export interface LegacyData {
   issues: Issue[]
 }
 
-function findFile(folder: string, name: string): string | null {
+export function findFile(folder: string, name: string): string | null {
   if (!existsSync(folder) || !statSync(folder).isDirectory()) return null
   const found = readdirSync(folder).find(f => f.toLowerCase() === name.toLowerCase())
   return found ? join(folder, found) : null
 }
 
-function findFolder(folder: string, name: string): string | null {
+export function findFolder(folder: string, name: string): string | null {
   const path = findFile(folder, name)
   return path && statSync(path).isDirectory() ? path : null
 }

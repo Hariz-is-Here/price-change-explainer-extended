@@ -91,3 +91,5 @@ tr:target { background: #fff4d6; }
 .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
 .big { font-size: 1.6rem; font-weight: 700; margin: 0.2rem 0; }
 .submission { border-top: 1px solid var(--line); padding-top: 0.8rem; margin-top: 0.8rem; }
+.wide { max-width: 640px; }
+.wide input:not([type="radio"]), .wide select { width: 100%; }

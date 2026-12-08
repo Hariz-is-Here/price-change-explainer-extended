@@ -65,6 +65,22 @@ $env:PCE_REAL_DATA = "C:\path\to\Capstone1"; $env:NUXT_OPENAI_API_KEY = "<your k
 
 It writes `eval/results.md` and adds the runs to `logs/eval_runs.jsonl`. Those two files are the evidence for `submission/evaluation.md` and `submission/cost_estimate.md`. Clear the key from the shell afterwards (`Remove-Item Env:NUXT_OPENAI_API_KEY`).
 
+## Build the Windows installer
+
+The installer is the production build, the sample data, `installer/launcher.mjs` and a copy of `node.exe`, packed with Inno Setup 6.
+
+```powershell
+npm run build
+node installer/prepare.mjs
+& "$env:LOCALAPPDATAProgramsInno Setup 6ISCC.exe" installersetup.iss
+```
+
+`installer/prepare.mjs` puts everything in `installer/build` and stops if it finds a `.env`, something that looks like a key, or an Excel file outside the sample. The installer lands in `dist/`.
+
+The launcher sets `NUXT_INSTALLED=true`, puts the data in `%APPDATA%PriceChangeExplainerExtended` (or `PCE_DATA_DIR`), starts the server on 127.0.0.1 port 3517 (or a free port), waits for the health check and opens the browser. `--no-browser` skips the browser. With `NUXT_INSTALLED=true` and no accounts, every page goes to `/setup`. The setup routes only answer on 127.0.0.1 and only until the first administrator exists. They save the key, model and folders in `settings.json` in the data folder.
+
+Releases are built by `.github/workflows/release.yml` when a tag like `v0.1.0` is pushed. It runs the tests, builds, checks the folder, makes the installer, installs it silently, checks the setup page answers, uninstalls it and attaches the `.exe` to the release. The tag must match the version in `package.json`.
+
 ## The sample data
 
 `node sample_data/make-sample.mjs <Capstone1 folder>` cuts `sample_data/` from the real files. It refuses to copy the evaluation products.

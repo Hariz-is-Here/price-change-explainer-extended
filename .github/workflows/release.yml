@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Check the tag matches package.json
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart("v")
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          if ($tag -ne $version) { throw "Tag $tag does not match package.json $version" }
+          "APP_VERSION=$tag" >> $env:GITHUB_ENV
+
+      - name: Put the installer folder together and check it
+        run: node installer/prepare.mjs
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build the installer
+        shell: pwsh
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=$env:APP_VERSION" installer\setup.iss'
+
+      - name: Install it, check it answers and shows the setup page, uninstall it
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP "pce-install"
+          $setup = "dist\PriceChangeExplainerExtended-Setup-$env:APP_VERSION.exe"
+          Start-Process $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$dir`"" -Wait
+          $env:PCE_DATA_DIR = Join-Path $env:RUNNER_TEMP "pce-data"
+          $app = Start-Process (Join-Path $dir "node.exe") -ArgumentList "`"$(Join-Path $dir 'launcher.mjs')`"", "--no-browser" -WorkingDirectory $dir -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 60 -and -not $ok; $i++) {
+            Start-Sleep -Seconds 1
+            try { $ok = (Invoke-RestMethod "http://127.0.0.1:3517/api/setup/status").needed -eq $true } catch { }
+          }
+          Stop-Process -Id $app.Id -Force
+          Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$dir*" } | Stop-Process -Force
+          Start-Process (Join-Path $dir "unins000.exe") -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
+          if (-not $ok) { throw "The installed app did not answer with the setup page" }
+
+      - name: Attach the installer to the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = "Windows installer for Price Change Explainer Extended $env:APP_VERSION. Download the .exe below and run it. " +
+                   "If Windows says it protected your PC, click More info, then Run anyway. " +
+                   "Open the app from the Start menu. The first run asks for your OpenAI API key, the data folders (or the sample) and the first administrator."
+          gh release create "${{ github.ref_name }}" "dist\PriceChangeExplainerExtended-Setup-$env:APP_VERSION.exe" `
+            --title "Price Change Explainer Extended $env:APP_VERSION" --notes $notes

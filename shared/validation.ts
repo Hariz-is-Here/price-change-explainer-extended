@@ -81,3 +81,19 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   }
   return errors
 }
+
+export const AI_MODELS = ['gpt-6-luna', 'gpt-5.6-luna'] as const
+
+export const setupSchema = z.object({
+  apiKey: z.string().trim().min(20, 'Paste your OpenAI API key').max(300),
+  model: z.enum(AI_MODELS).default('gpt-6-luna'),
+  useSample: z.boolean(),
+  exportsDir: z.string().trim().max(500).optional().default(''),
+  companyFilesDir: z.string().trim().max(500).optional().default(''),
+  adminName: z.string().trim().min(2, 'Enter your name').max(100),
+  adminEmail: z.string().trim().toLowerCase().email('Enter a valid email address').max(200),
+  adminPassword: passwordSchema,
+}).refine(value => value.useSample || (value.exportsDir.length > 0 && value.companyFilesDir.length > 0), {
+  message: 'Choose the two folders, or use the sample data',
+  path: ['exportsDir'],
+})
