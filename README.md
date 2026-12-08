@@ -3,7 +3,6 @@
 A web app where Randicor Epic's suppliers send new prices with a reason, the item manager approves or rejects them, and procurement sees each product re-costed with an AI answer on why its price changed since last year. Every reason points back to the supplier's submission or to its file, sheet and row. Installs on Windows or runs with Docker.
 
 - Author: Muhammad Hariz Bin Zulkarnain
-- Course: Generative AI for Industry 4.0, SHRDC, Capstone Project 1, Scenario 2
 
 ## Which scenario fits you?
 
