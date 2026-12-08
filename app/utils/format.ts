@@ -7,6 +7,7 @@ interface FetchProblem {
 
 export function errorText(error: unknown): string {
   const e = error as FetchProblem
+  if (!e?.statusCode && !e?.data) return 'Cannot reach the app. Check that it is still running, then try again.'
   return e?.data?.statusMessage || e?.data?.message || e?.statusMessage || 'Something went wrong. Try again.'
 }
 
