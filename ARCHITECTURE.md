@@ -2,6 +2,10 @@
 
 One Nuxt 4 app does the pages and the server routes. SQLite is the database. The SAP exports and the company Excel files are only ever read.
 
+![Architecture and data flow](docs/architecture.png)
+
+The diagram's source is `docs/architecture.svg`. After changing it, render it again with Edge: `msedge --headless=new --window-size=1600,1010 --screenshot=docs\architecture.png docs\architecture.svg`.
+
 ## What comes from the legacy system and what is new
 
 | From the legacy system (read only) | New in this system |
@@ -31,7 +35,7 @@ Procurement ──► product page ──► compareProduct() in code ──► 
 
 ## Where the AI is called
 
-Only from the server route `POST /api/products/:product/explain`, after these checks in order: signed in as procurement, item manager or admin; a key is set; the user is under the hourly limit; today's spend is under the daily cap. The call has a 30 second deadline and one retry on a rate limit or server error. Every call is recorded in `ai_calls` with tokens and cost, and in `logs/ai-runs.jsonl` with the facts sent and the answer. Answers are saved by a hash of the facts, so opening a product again shows the saved answer until something changes.
+Only from the server route `POST /api/products/:product/explain`, after these checks in order: signed in as procurement, item manager or admin; a key is set; the user is under the hourly limit; today's spend is under the daily cap. The call has a 90 second deadline and one retry on a rate limit or server error. Every call is recorded in `ai_calls` with tokens and cost, and in `logs/ai-runs.jsonl` with the facts sent and the answer. Answers are saved by a hash of the facts, so opening a product again shows the saved answer until something changes.
 
 The facts hold item numbers, prices, supplier company names and their reasons. No names or emails of people.
 

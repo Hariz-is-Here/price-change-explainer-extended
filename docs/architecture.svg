@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#343a40"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1010" fill="#ffffff"/>
+  <text x="800" y="44" text-anchor="middle" font-size="28" font-weight="700" fill="#212529">Price change explainer extended: architecture and data flow</text>
+
+  <rect x="30" y="75" width="360" height="830" rx="14" fill="#f1f3f5" stroke="#adb5bd" stroke-width="2"/>
+  <text x="210" y="108" text-anchor="middle" font-size="21" font-weight="700" fill="#495057">Legacy system (unchanged)</text>
+
+  <rect x="55" y="130" width="310" height="90" rx="10" fill="#ffffff" stroke="#868e96" stroke-width="2"/>
+  <text x="210" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">SAP (display only)</text>
+  <text x="210" y="195" text-anchor="middle" font-size="16" fill="#495057">its SQL Server is never connected to</text>
+
+  <line x1="210" y1="220" x2="210" y2="262" stroke="#343a40" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="222" y="247" font-size="15" fill="#495057">exported</text>
+
+  <rect x="55" y="265" width="310" height="160" rx="10" fill="#ffffff" stroke="#868e96" stroke-width="2"/>
+  <text x="210" y="297" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">SAP export files</text>
+  <text x="75" y="327" font-size="16" fill="#495057">SAP_EXPORT_BOM.csv</text>
+  <text x="75" y="350" font-size="16" fill="#495057">SAP_EXPORT_COSTED_BOM.csv</text>
+  <text x="75" y="373" font-size="16" fill="#495057">SAP_EXPORT_PRICE_CONDITIONS.csv</text>
+  <text x="75" y="396" font-size="16" fill="#495057">SE16_LFA1, SE16_MARA, SE16_TCURR</text>
+
+  <rect x="55" y="450" width="310" height="115" rx="10" fill="#ffffff" stroke="#868e96" stroke-width="2"/>
+  <text x="210" y="482" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">Company Excel files</text>
+  <text x="75" y="512" font-size="16" fill="#495057">OldBOM_FY2025_*.xlsx (12)</text>
+  <text x="75" y="537" font-size="16" fill="#495057">PriceList_*.xlsx with remarks (49)</text>
+
+  <rect x="55" y="770" width="310" height="110" rx="10" fill="#ffffff" stroke="#868e96" stroke-width="2"/>
+  <text x="210" y="805" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">SAP team's usual upload</text>
+  <text x="210" y="834" text-anchor="middle" font-size="16" fill="#495057">loads the approved prices,</text>
+  <text x="210" y="857" text-anchor="middle" font-size="16" fill="#495057">so SAP stays in step</text>
+  <path d="M55,825 H42 V175 H52" fill="none" stroke="#343a40" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+
+  <rect x="430" y="75" width="760" height="830" rx="14" fill="#e7f1fb" stroke="#1f4e79" stroke-width="2"/>
+  <text x="810" y="108" text-anchor="middle" font-size="21" font-weight="700" fill="#1f4e79">New: one Nuxt 4 app (pages and server routes)</text>
+
+  <g font-size="17" font-weight="600" fill="#1f4e79" text-anchor="middle">
+    <rect x="450" y="125" width="170" height="48" rx="24" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+    <text x="535" y="155">Supplier</text>
+    <rect x="635" y="125" width="170" height="48" rx="24" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+    <text x="720" y="155">Item manager</text>
+    <rect x="820" y="125" width="170" height="48" rx="24" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+    <text x="905" y="155">Procurement</text>
+    <rect x="1005" y="125" width="170" height="48" rx="24" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+    <text x="1090" y="155">Administrator</text>
+  </g>
+  <g stroke="#343a40" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="535" y1="173" x2="535" y2="203"/>
+    <line x1="720" y1="173" x2="720" y2="203"/>
+    <line x1="905" y1="173" x2="905" y2="203"/>
+    <line x1="1090" y1="173" x2="1090" y2="203"/>
+  </g>
+
+  <rect x="450" y="206" width="725" height="72" rx="10" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+  <text x="812" y="236" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">Pages in the browser</text>
+  <text x="812" y="263" text-anchor="middle" font-size="16" fill="#495057">price form and history, approval queue, product page, admin, first-run setup</text>
+
+  <line x1="812" y1="278" x2="812" y2="308" stroke="#343a40" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="450" y="311" width="725" height="80" rx="10" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+  <text x="812" y="341" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">Server routes (/api)</text>
+  <text x="812" y="368" text-anchor="middle" font-size="16" fill="#495057">sessions, roles, each supplier only its own items, zod checks, rate limits, headers</text>
+
+  <line x1="812" y1="391" x2="812" y2="421" stroke="#343a40" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g font-size="15" fill="#495057" text-anchor="middle">
+    <rect x="450" y="424" width="137" height="150" rx="10" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+    <text x="518" y="453" font-size="17" font-weight="700" fill="#212529">Import</text>
+    <text x="518" y="480">read only,</text>
+    <text x="518" y="500">can run again</text>
+    <text x="518" y="530" fill="#1f4e79">import.ts</text>
+    <text x="518" y="550" fill="#1f4e79">server/legacy/</text>
+
+    <rect x="597" y="424" width="137" height="150" rx="10" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+    <text x="665" y="453" font-size="17" font-weight="700" fill="#212529">Submit and</text>
+    <text x="665" y="474" font-size="17" font-weight="700" fill="#212529">approve</text>
+    <text x="665" y="500">flags, one decision</text>
+    <text x="665" y="530" fill="#1f4e79">submissions.ts</text>
+
+    <rect x="744" y="424" width="137" height="150" rx="10" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+    <text x="812" y="453" font-size="17" font-weight="700" fill="#212529">Re-costing</text>
+    <text x="812" y="480">in code with</text>
+    <text x="812" y="500">exact decimals</text>
+    <text x="812" y="530" fill="#1f4e79">compare.ts</text>
+
+    <rect x="891" y="424" width="137" height="150" rx="10" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+    <text x="959" y="453" font-size="17" font-weight="700" fill="#212529">SAP file</text>
+    <text x="959" y="480">approved prices</text>
+    <text x="959" y="500">only</text>
+    <text x="959" y="530" fill="#1f4e79">sap-export.ts</text>
+
+    <rect x="1038" y="424" width="137" height="150" rx="10" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+    <text x="1106" y="453" font-size="17" font-weight="700" fill="#212529">AI answer</text>
+    <text x="1106" y="480">facts, checker,</text>
+    <text x="1106" y="500">fallback</text>
+    <text x="1106" y="530" fill="#1f4e79">explain.ts</text>
+    <text x="1106" y="550" fill="#1f4e79">ai.ts, llm.ts</text>
+  </g>
+
+  <g stroke="#343a40" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="518" y1="574" x2="518" y2="614"/>
+    <line x1="665" y1="574" x2="665" y2="614"/>
+    <line x1="812" y1="574" x2="812" y2="614"/>
+    <line x1="959" y1="574" x2="959" y2="614"/>
+    <line x1="1106" y1="574" x2="1106" y2="614"/>
+  </g>
+
+  <rect x="450" y="617" width="725" height="98" rx="10" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+  <text x="812" y="648" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">SQLite database (one file)</text>
+  <text x="812" y="675" text-anchor="middle" font-size="16" fill="#495057">accounts, submissions, the imported SAP and Excel data, AI calls and cost,</text>
+  <text x="812" y="698" text-anchor="middle" font-size="16" fill="#495057">and an audit log the app cannot change or delete</text>
+
+  <rect x="450" y="740" width="725" height="150" rx="10" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+  <text x="812" y="770" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">Same code, two ways to run it</text>
+  <text x="470" y="802" font-size="17" font-weight="700" fill="#1f4e79">Windows installer</text>
+  <text x="470" y="827" font-size="16" fill="#495057">launcher and its own Node runtime</text>
+  <text x="470" y="850" font-size="16" fill="#495057">127.0.0.1 on a free port</text>
+  <text x="470" y="873" font-size="16" fill="#495057">data and settings.json in %APPDATA%</text>
+  <text x="830" y="802" font-size="17" font-weight="700" fill="#1f4e79">Docker production build</text>
+  <text x="830" y="827" font-size="16" fill="#495057">settings from the environment</text>
+  <text x="830" y="850" font-size="16" fill="#495057">database on the /data volume</text>
+  <text x="830" y="873" font-size="16" fill="#495057">health check at /api/health</text>
+
+  <path d="M365,345 H405 V495 H447" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M365,507 H405" fill="none" stroke="#343a40" stroke-width="2"/>
+  <text x="419" y="440" font-size="14" fill="#495057" transform="rotate(-90 419 440)" text-anchor="middle">read only</text>
+
+  <rect x="1230" y="400" width="340" height="215" rx="12" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+  <text x="1400" y="433" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">OpenAI API</text>
+  <text x="1400" y="460" text-anchor="middle" font-size="16" fill="#495057">gpt-6-luna (gpt-5.6-luna to compare)</text>
+  <text x="1250" y="492" font-size="16" fill="#495057">in: facts with evidence IDs E1, E2...</text>
+  <text x="1250" y="516" font-size="16" fill="#495057">out: JSON answer, checked by code</text>
+  <text x="1250" y="548" font-size="16" fill="#495057">called only by the server, the key</text>
+  <text x="1250" y="571" font-size="16" fill="#495057">never reaches the browser; 90 s limit,</text>
+  <text x="1250" y="594" font-size="16" fill="#495057">hourly limit and daily cost cap</text>
+
+  <line x1="1175" y1="470" x2="1227" y2="470" stroke="#343a40" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1230" y1="530" x2="1178" y2="530" stroke="#343a40" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="1230" y="770" width="340" height="110" rx="12" fill="#ebfbee" stroke="#2b8a3e" stroke-width="2"/>
+  <text x="1400" y="803" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">SAP file (semicolon CSV)</text>
+  <text x="1400" y="830" text-anchor="middle" font-size="16" fill="#495057">padded vendor and material,</text>
+  <text x="1400" y="853" text-anchor="middle" font-size="16" fill="#495057">comma decimals, who approved</text>
+
+  <path d="M1000,574 V597 H1205 V825 H1227" fill="none" stroke="#343a40" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M1400,880 V960 H210 V883" fill="none" stroke="#2b8a3e" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow)"/>
+  <text x="805" y="990" text-anchor="middle" font-size="17" font-weight="600" fill="#2b8a3e">The item manager downloads the file and the SAP team loads it. This app never writes to SAP.</text>
+</svg>

@@ -68,6 +68,8 @@ https://github.com/user-attachments/assets/134d9528-aee9-4dfa-be94-0eea5411554f
 
 Nuxt 4 does both the pages and the server routes, with SQLite as the database. Details, both layouts and the protection points are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+![Architecture and data flow: the legacy files are only read, the Nuxt app keeps everything in SQLite, the AI is called only from the server, and approved prices go back to SAP as a file](docs/architecture.png)
+
 ## Production points PR-1 to PR-17
 
 | Point | Where it is |
