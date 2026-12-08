@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    image: price-change-explainer-extended:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NUXT_DATA_DIR: /data
+      NUXT_EXPORTS_DIR: /import/exports
+      NUXT_COMPANY_FILES_DIR: /import/company_files
+    volumes:
+      - app-data:/data
+      - ${EXPORTS_DIR:-./sample_data/exports}:/import/exports:ro
+      - ${COMPANY_FILES_DIR:-./sample_data/company_files}:/import/company_files:ro
+    stop_grace_period: 20s
+
+volumes:
+  app-data:
