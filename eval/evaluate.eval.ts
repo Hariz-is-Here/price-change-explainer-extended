@@ -4,7 +4,7 @@ import { expect, it } from 'vitest'
 import { Decimal } from '../server/legacy/common'
 import { compareProduct, type Evidence, type ProductComparison } from '../server/utils/compare'
 import { openDatabase, type Db } from '../server/utils/db'
-import { explain, type Answer } from '../server/utils/explain'
+import { answerSchema, explain, type Answer } from '../server/utils/explain'
 import { runImport } from '../server/utils/import'
 import { COMPARISON_MODEL, costUsd, DEFAULT_MODEL, openAiAsker } from '../server/utils/llm'
 
@@ -42,12 +42,24 @@ function parseCsv(text: string): string[][] {
 const labels = parseCsv(readFileSync('eval/labels.csv', 'utf8')).slice(1)
   .map(([remark, direction, label]) => ({ remark: remark!.trim().toLowerCase(), direction: direction!, label: label! }))
 
+const isNumber = (text: string | null | undefined) => /^\d+(\.\d+)?$/.test((text ?? '').trim())
+
 function direction(c: ProductComparison, e: Evidence): 'up' | 'down' | 'any' {
   const supplier = c.items.find(i => i.item === e.item)?.suppliers.find(s => s.vendor === e.vendor)
-  if (!supplier?.lastYearPrice || supplier.lastYearCurrency !== e.currency) return 'any'
-  const now = new Decimal(e.price).dividedBy(e.per || 1)
-  const before = new Decimal(supplier.lastYearPrice).dividedBy(supplier.lastYearPer || 1)
+  if (!supplier || !isNumber(supplier.lastYearPrice) || !isNumber(e.price) || supplier.lastYearCurrency !== e.currency) return 'any'
+  const now = new Decimal(e.price).dividedBy(isNumber(e.per) ? e.per : 1)
+  const before = new Decimal(supplier.lastYearPrice!).dividedBy(isNumber(supplier.lastYearPer) ? supplier.lastYearPer! : 1)
   return now.greaterThan(before) ? 'up' : 'down'
+}
+
+function readAnswer(text: string | null): Answer | null {
+  try {
+    const outcome = answerSchema.safeParse(JSON.parse(text ?? ''))
+    return outcome.success ? outcome.data : null
+  }
+  catch {
+    return null
+  }
 }
 
 function labelOf(c: ProductComparison, e: Evidence): string {
@@ -103,7 +115,7 @@ it.skipIf(!folder || !key)('evaluates both models on the unseen products', async
       t.inputTokens += result.reply?.inputTokens ?? 0
       t.outputTokens += result.reply?.outputTokens ?? 0
       t.seconds += result.reply?.seconds ?? 0
-      const raw: Answer | null = result.rawAnswer ? JSON.parse(result.rawAnswer) : null
+      const raw = readAnswer(result.rawAnswer)
       const notes: string[] = []
       if (raw) {
         const cited = new Set([...raw.themes.flatMap(x => x.evidence_ids), ...raw.items.flatMap(x => x.evidence_ids)])
