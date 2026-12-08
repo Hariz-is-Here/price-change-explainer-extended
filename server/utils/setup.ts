@@ -6,7 +6,7 @@ import { createUser } from './auth'
 import type { Db } from './db'
 import { isInstalled } from './settings'
 
-export const DEMO_PASSWORD = 'Demo password 2027'
+export const DEMO_PASSWORD = 'demo12345678'
 export const DEMO_SUPPLIER = '100009'
 
 const LOCAL = ['127.0.0.1', '::1', '::ffff:127.0.0.1']

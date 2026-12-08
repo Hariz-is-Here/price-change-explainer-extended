@@ -32,7 +32,7 @@ The numbers are worked out by code, never by the AI. The AI only words the reaso
 
 Your database, settings and logs are in `%APPDATA%PriceChangeExplainerExtended`, not in the install folder, so they stay when you update. Uninstalling asks whether to remove them too. The page only answers on this computer (127.0.0.1).
 
-**Demo accounts.** Only when you choose the sample data, three demo accounts are made with the password `Demo password 2027`: `supplier@demo.test` (supplier 100009), `manager@demo.test` (item manager) and `buyer@demo.test` (procurement). A banner shows when you are signed in with one. With your own folders there are no demo accounts, only the administrator you made.
+**Demo accounts.** Only when you choose the sample data, three demo accounts are made with the password `demo12345678`: `supplier@demo.test` (supplier 100009), `manager@demo.test` (item manager) and `buyer@demo.test` (procurement). A banner shows when you are signed in with one. With your own folders there are no demo accounts, only the administrator you made.
 
 If something goes wrong, the log is in `%APPDATA%PriceChangeExplainerExtendedlogsserver.log`.
 

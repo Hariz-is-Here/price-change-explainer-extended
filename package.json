@@ -1,6 +1,6 @@
 {
   "name": "price-change-explainer-extended",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Supplier price submission system for Randicor Epic Sdn Bhd, with re-costing and an AI answer for procurement",
   "license": "MIT",
   "type": "module",
