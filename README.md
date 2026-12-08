@@ -1,6 +1,6 @@
 # Price change explainer extended
 
-A supplier price submission system for Randicor Epic Sdn Bhd. Suppliers send their new prices with a reason, the item manager approves or rejects them, and procurement sees each product re-costed with the approved prices and an answer that says which items changed since last year and why. Every reason points back to the supplier's submission or to the file, sheet and row it came from.
+A web app where Randicor Epic's suppliers send new prices with a reason, the item manager approves or rejects them, and procurement sees each product re-costed with an AI answer on why its price changed since last year. Every reason points back to the supplier's submission or to its file, sheet and row. Installs on Windows or runs with Docker.
 
 - Author: Muhammad Hariz Bin Zulkarnain
 - Course: Generative AI for Industry 4.0, SHRDC, Capstone Project 1, Scenario 2
@@ -60,7 +60,9 @@ How to build the installer is in [DEVELOPING.md](DEVELOPING.md). How to run it d
 
 ## Demo video
 
-Coming. It will be embedded here, 3 minutes or less, with captions.
+About two and a half minutes, with captions and no sound. It goes through the first-run setup with the sample data, then a supplier sending two prices (one with a real reason, one with "just feel like it"), the item manager approving one and rejecting the other, the file for SAP, and the buyer re-costing rice cooker 200001 and asking the AI why it got more expensive.
+
+https://github.com/user-attachments/assets/134d9528-aee9-4dfa-be94-0eea5411554f
 
 ## Architecture
 
