@@ -200,9 +200,8 @@ export function compareProduct(db: Db, product: string, asOfInput?: string): Pro
       const rows = history.all(item, cost.vendor) as Record<string, string | number>[]
       for (const row of rows) {
         const effective = String(row.effective_date)
-        const inPeriod = (!lastYearDate || effective > lastYearDate) && effective <= sapDate
-        const future = effective > sapDate
-        if (!inPeriod && !future) continue
+        if (lastYearDate && effective <= lastYearDate) continue
+        const future = effective > asOf
         const id = nextId()
         evidence.push({
           id, kind: future ? 'next year' : 'price list', item, vendor: cost.vendor, supplier: vendor?.name ?? String(row.vendor_name),
@@ -216,25 +215,32 @@ export function compareProduct(db: Db, product: string, asOfInput?: string): Pro
 
       const waiting: SupplierLine['waiting'] = []
       for (const s of itemSubmissions.filter(x => x.vendor_id === cost.vendor)) {
-        if (s.status === 'pending') {
+        const pending = s.status === 'pending'
+        if (pending) {
           waiting.push({ id: Number(s.id), price: String(s.price), currency: String(s.currency), per: Number(s.per), effective: String(s.effective_date) })
           waitingApproval++
-          continue
         }
-        if (String(s.effective_date) > asOf) continue
+        const later = pending || String(s.effective_date) > asOf
         const id = nextId()
         evidence.push({
           id, kind: 'submission', item, vendor: cost.vendor, supplier: vendor?.name ?? cost.vendor, date: String(s.effective_date),
           price: String(s.price), currency: String(s.currency), per: String(s.per), text: String(s.reason), blank: !String(s.reason).trim(),
           submissionId: Number(s.id), submittedAt: String(s.submitted_at), approvedAt: s.decided_at ? String(s.decided_at) : null,
-          approvedBy: s.approver ? String(s.approver) : null,
+          approvedBy: s.approver ? String(s.approver) : null, pending,
         })
+        if (later) {
+          upcoming.push(id)
+          continue
+        }
         ids.push(id)
         if (cost.basis === 'submission' && cost.ref === Number(s.id)) approvedUsed++
       }
 
       const changed = changedSinceLastYear || changedSinceSap
-      const reasons = ids.filter(id => !evidence.find(e => e.id === id)!.blank)
+      const reasons = ids.filter((id) => {
+        const row = evidence.find(e => e.id === id)!
+        return !row.blank && !row.pending
+      })
       const reasonStatus: SupplierLine['reasonStatus'] = !changed ? 'same' : reasons.length ? 'reason given' : ids.length ? 'no reason recorded' : 'unexplained'
       if (vendor && !vendor.inSap) notes.push(`${vendor.name} is not in SAP's vendor list`)
 
