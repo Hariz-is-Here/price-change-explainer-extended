@@ -72,8 +72,10 @@ create table fx_rates (
 
 create table old_bom_products (
   product text primary key,
+  description text,
   costing_date text,
   material_cost text not null,
+  fx_rates text not null default '{}',
   source_file text not null
 );
 
@@ -82,7 +84,6 @@ create table old_bom_lines (
   product text not null,
   item text not null,
   description text,
-  vendor_name text,
   quantity text not null,
   unit_cost text not null,
   line_cost text not null,
@@ -92,9 +93,26 @@ create table old_bom_lines (
 );
 create index old_bom_lines_product on old_bom_lines (product);
 
+create table old_bom_prices (
+  id integer primary key,
+  product text not null,
+  item text not null,
+  vendor_id text,
+  vendor_name text not null,
+  currency text not null,
+  price text not null,
+  per text not null,
+  myr_per_unit text not null,
+  source_file text not null,
+  source_sheet text not null,
+  source_row integer not null
+);
+create index old_bom_prices_product on old_bom_prices (product, item);
+
 create table price_history (
   id integer primary key,
   material text not null,
+  match_method text,
   vendor_id text,
   vendor_name text not null,
   effective_date text not null,

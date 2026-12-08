@@ -1,0 +1,18 @@
+Products kept unseen while building (used only for the final evaluation)
+=========================================================================
+
+200003  ELECTRIC KETTLE 1.7L
+200007  STEAM IRON 2200W
+200010  INDUCTION COOKER 2000W
+200012  SLOW COOKER 3.5L
+
+They are the same four as in Scenario 1, picked there on 7 Dec 2026 before
+any building started, with a random draw and a fixed seed. Details are in
+https://github.com/Hariz-is-Here/price-change-explainer/blob/main/eval/holdout.txt
+
+Rules while building:
+- Do not look at these products' results or enter test submissions for them.
+- Do not put them in sample_data/ (make-sample.mjs refuses them).
+- Their items also appear in other products, so their price lists are shared
+  with the products we build on. That cannot be avoided because the price
+  lists are per item, not per product.
