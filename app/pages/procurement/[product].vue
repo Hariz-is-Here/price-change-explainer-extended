@@ -83,7 +83,7 @@ function source(id: string) {
         <h2>Why it changed</h2>
         <p class="muted">Every number comes from code. The AI only groups the suppliers' reasons and must cite them by evidence ID. Supplier text is shown exactly as typed.</p>
         <button type="button" :disabled="asking" @click="askAi">{{ asking ? `Asking the AI... ${seconds} s` : saved ? 'Ask the AI again' : 'Explain with AI' }}</button>
-        <p v-if="asking" role="status" class="muted">This usually takes 5 to 20 seconds.</p>
+        <p v-if="asking" role="status" class="muted">This can take up to a minute on a big product.</p>
         <p v-if="askError" class="error" role="alert">{{ askError }}</p>
         <template v-if="answer">
           <p class="muted">

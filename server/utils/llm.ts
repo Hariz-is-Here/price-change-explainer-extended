@@ -8,7 +8,7 @@ export const PRICES_USD_PER_MILLION: Record<string, [string, string]> = {
   'gpt-5.6-luna': ['0.20', '1.20'],
 }
 export const PRICES_CHECKED = '7 Dec 2026 on developers.openai.com/api/docs/pricing (input, output per million tokens)'
-export const DEADLINE_SECONDS = 30
+export const DEADLINE_SECONDS = 90
 export const EFFORT = 'low'
 const MAX_OUTPUT_TOKENS = 12000
 const API = 'https://api.openai.com/v1'

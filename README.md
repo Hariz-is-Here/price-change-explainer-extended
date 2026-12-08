@@ -30,11 +30,11 @@ The numbers are worked out by code, never by the AI. The AI only words the reaso
 3. The first run asks for your OpenAI API key (with **Test key**), the two data folders with a **Check** button, or **Use sample data**, and the first administrator. It only shows once and only on this computer.
 4. Keep the small window open while you use it. Close it to stop.
 
-Your database, settings and logs are in `%APPDATA%PriceChangeExplainerExtended`, not in the install folder, so they stay when you update. Uninstalling asks whether to remove them too. The page only answers on this computer (127.0.0.1).
+Your database, settings and logs are in `%APPDATA%\PriceChangeExplainerExtended`, not in the install folder, so they stay when you update. Uninstalling asks whether to remove them too. The page only answers on this computer (127.0.0.1).
 
 **Demo accounts.** Only when you choose the sample data, three demo accounts are made with the password `demo12345678`: `supplier@demo.test` (supplier 100009), `manager@demo.test` (item manager) and `buyer@demo.test` (procurement). A banner shows when you are signed in with one. With your own folders there are no demo accounts, only the administrator you made.
 
-If something goes wrong, the log is in `%APPDATA%PriceChangeExplainerExtendedlogsserver.log`.
+If something goes wrong, the log is in `%APPDATA%\PriceChangeExplainerExtended\logs\server.log`.
 
 ## Run it (production build with Docker)
 
@@ -86,7 +86,7 @@ Nuxt 4 does both the pages and the server routes, with SQLite as the database. D
 | PR-12 AI controls | Server only, 30 second deadline, one retry, answer from code when the AI fails. Per-user hourly limit and a daily cost cap. Prompt versioned in `prompts/`. Only the product's facts are sent, no names or emails of people |
 | PR-13 Tests and CI | `npm test` (re-costing, validation, permissions, approval flow, the AI checker), `npm run test:e2e` against the production build, GitHub Actions on every push |
 | PR-14 Usability | Works on a phone and a desktop, labelled fields, plain error messages next to the field, skip link, visible focus, empty and loading states, colour never the only signal |
-| PR-15 Capacity | 20 users, p95 49 ms. See [docs/capacity.md](docs/capacity.md). The AI answer shows a seconds counter and stops at 30 seconds |
+| PR-15 Capacity | 20 users, p95 49 ms. See [docs/capacity.md](docs/capacity.md). The AI answer shows a seconds counter and stops at 90 seconds |
 | PR-16 Runbook | [docs/runbook.md](docs/runbook.md) |
 | PR-17 Data protection | PDPA notes in [docs/runbook.md](docs/runbook.md#personal-data-pdpa) |
 

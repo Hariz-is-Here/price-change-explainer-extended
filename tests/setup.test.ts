@@ -24,7 +24,7 @@ describe('first-run setup', () => {
   })
 
   it('needs the folders or the sample, and a strong admin password', () => {
-    const base = { apiKey: 'sk-test-0000000000000000000', useSample: false, adminName: 'Ali', adminEmail: 'ali@example.test', adminPassword: 'Long enough 2027' }
+    const base = { apiKey: 'fake-key-for-tests-only-0123456789', useSample: false, adminName: 'Ali', adminEmail: 'ali@example.test', adminPassword: 'Long enough 2027' }
     expect(setupSchema.safeParse(base).success).toBe(false)
     expect(setupSchema.safeParse({ ...base, useSample: true }).success).toBe(true)
     expect(setupSchema.safeParse({ ...base, useSample: true, adminPassword: 'short' }).success).toBe(false)
