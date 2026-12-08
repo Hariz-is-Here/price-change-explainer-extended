@@ -13,11 +13,13 @@ function cell(value: string): string {
 }
 
 export function sapExportCsv(rows: Record<string, string | number | null>[]): string {
-  const header = ['Vendor', 'Material', 'Net price', 'Crcy', 'Per', 'Valid from', 'Submission', 'Approved by', 'Approved on', 'Reason']
+  const header = ['Vendor', 'Material', 'Net price', 'Crcy', 'Per', 'Valid from', 'Submission', 'Approved by', 'Approved on', 'Reason', 'Note']
   const lines = [header.join(';')]
   for (const r of rows) {
+    const vendor = String(r.vendor_id)
+    const inSap = !vendor.startsWith('NOSAP-')
     lines.push([
-      String(r.vendor_id).padStart(10, '0'),
+      inSap ? vendor.padStart(10, '0') : vendor,
       String(r.material).padStart(18, '0'),
       sapNumber(String(r.price)),
       String(r.currency),
@@ -27,6 +29,7 @@ export function sapExportCsv(rows: Record<string, string | number | null>[]): st
       cell(String(r.decided_by_name ?? '')),
       r.decided_at ? sapDate(String(r.decided_at).slice(0, 10)) : '',
       cell(String(r.reason)),
+      inSap ? '' : 'Supplier is not in SAP yet. Create the vendor in SAP before loading this price.',
     ].join(';'))
   }
   return lines.join('\r\n') + '\r\n'
