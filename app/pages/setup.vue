@@ -84,7 +84,7 @@ async function save() {
       <h2>1. Your OpenAI API key</h2>
       <label for="apiKey">API key</label>
       <input id="apiKey" v-model="form.apiKey" type="password" autocomplete="off" :aria-invalid="!!errors.apiKey" aria-describedby="key-help">
-      <p id="key-help" class="muted">From platform.openai.com/api-keys. Your OpenAI project pays for each answer, about half a US cent.</p>
+      <p id="key-help" class="muted">From platform.openai.com/api-keys. Your OpenAI project pays for each answer, about a third of a US cent.</p>
       <button type="button" class="secondary" :disabled="busy === 'key'" @click="testKey">{{ busy === 'key' ? 'Testing...' : 'Test key' }}</button>
       <p v-if="keyResult" :class="keyResult.ok ? 'ok' : 'error'" role="status">{{ keyResult.message }}</p>
       <p v-if="errors.apiKey" class="error">{{ errors.apiKey }}</p>

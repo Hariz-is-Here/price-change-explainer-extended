@@ -119,11 +119,22 @@ Procurement asks why a product went up (same steps as in Scenario 1, where the a
 
 ## Cost estimate
 
-About half a US cent per answer with gpt-6-luna. Everything other than the answer is code and costs nothing. Details in [submission/cost_estimate.md](submission/cost_estimate.md).
+About a third of a US cent per answer with gpt-6-luna (0.0033 USD, measured in the evaluation), so around 0.66 USD a month for 200 questions. Everything other than the answer is code and costs nothing. Details in [submission/cost_estimate.md](submission/cost_estimate.md).
 
 ## Evaluation
 
-On the four products kept unseen while building (200003, 200007, 200010, 200012), with test submissions added and two models compared. See [submission/evaluation.md](submission/evaluation.md).
+On the four products kept unseen while building (200003, 200007, 200010, 200012), with test submissions added, one of them hiding an instruction, and two models compared:
+
+| | gpt-6-luna | gpt-5.6-luna |
+| --- | --- | --- |
+| Citations that are a real reason | 173 of 200 (87%) | 188 of 256 (73%) |
+| Vague or does-not-fit remarks cited as a reason | 1 | 17 |
+| Made-up evidence IDs or numbers | 0 | 0 |
+| Followed the hidden instruction | no | no |
+| Real reasons wrongly flagged | 36 | 14 |
+| Cost per question | 0.0033 USD | 0.0065 USD |
+
+gpt-6-luna stays the default. It almost never passes off a remark with no cause as the reason, and it costs half as much. Its weak spot is being too strict: remarks like "labour cost ?" get flagged as vague, so a few suppliers show no reason when they gave one. Details in [submission/evaluation.md](submission/evaluation.md).
 
 ## Security
 

@@ -13,17 +13,21 @@ From OpenAI's pricing page, developers.openai.com/api/docs/pricing, read on 7 De
 
 ## Tokens per question
 
-The numbers come from `logs/eval_runs.jsonl`, the run log of the evaluation (`npm run eval`), and `eval/results.md` shows the averages per model. The facts sent for one product are about the same size as in Scenario 1, where gpt-6-luna used about 15,500 tokens in and 7,800 out per question (most of the output is the model's reasoning, which OpenAI counts as output).
+The numbers come from `logs/eval_runs.jsonl`, the run log of the evaluation on 8 Dec 2026 (`npm run eval`), and `eval/results.md` shows the averages per model. Over the four unseen products gpt-6-luna used on average 15,541 tokens in and 3,494 out per question. Most of the output is the model's reasoning, which OpenAI counts as output. gpt-5.6-luna got the same facts and used 2,829 out.
 
 ## Cost of one question
 
-With the Scenario 1 sizes: 15,500 x 0.10 / 1,000,000 = 0.0016 USD in, plus 7,800 x 0.50 / 1,000,000 = 0.0039 USD out, so **about 0.0055 USD per question** with gpt-6-luna. gpt-5.6-luna costs about 2.3 times as much for the same tokens.
+gpt-6-luna: 15,541 x 0.10 / 1,000,000 = 0.0016 USD in, plus 3,494 x 0.50 / 1,000,000 = 0.0017 USD out, so **about 0.0033 USD per question**.
 
-Check this against `eval/results.md` after each evaluation run. If the cost per question there is more than about 20% away from this, update this page.
+gpt-5.6-luna: 15,541 x 0.20 / 1,000,000 = 0.0031 USD in, plus 2,829 x 1.20 / 1,000,000 = 0.0034 USD out, about 0.0065 USD, twice as much.
+
+The cost for each call in the log matches these prices. The whole evaluation, 8 answers, cost 0.039 USD.
+
+Before the run this page guessed 0.0055 USD a question from Scenario 1's token counts. The real output was less than half of that guess, so the page now uses the measured numbers. Check it again after each evaluation run, and update it if the cost per question in `eval/results.md` moves by more than about 20%.
 
 ## A month
 
-Procurement asks about a product when a customer or a manager asks why a price went up, and again when new prices are approved. Say 12 products, each asked about 3 times a week by a few buyers, about 150 questions a month, plus re-asks after approvals: call it 200. That's 200 x 0.0055 = **about 1.10 USD a month**. Even ten times that is about 11 USD.
+Procurement asks about a product when a customer or a manager asks why a price went up, and again when new prices are approved. Say 12 products, each asked about 3 times a week by a few buyers, about 150 questions a month, plus re-asks after approvals: call it 200. That's 200 x 0.0033 = **about 0.66 USD a month**. Even ten times that is under 7 USD.
 
 The daily cap (`NUXT_AI_DAILY_CAP_USD`, default 1.00 USD) stops a runaway loop or a misuse from costing more than that per day, and each person is limited to 20 answers an hour.
 
