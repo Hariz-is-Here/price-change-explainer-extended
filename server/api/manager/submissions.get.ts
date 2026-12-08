@@ -1,4 +1,5 @@
 import { getQuery } from 'h3'
+import type { SubmissionRow } from '../../../shared/rows'
 import { requireUser } from '../../utils/auth'
 import { useDb } from '../../utils/db'
 
@@ -12,6 +13,6 @@ export default defineEventHandler((event) => {
     left join vendors v on v.vendor_id = s.vendor_id
     left join users su on su.id = s.submitted_by
     left join users d on d.id = s.decided_by
-    ${where} order by s.submitted_at ${status === 'pending' ? 'asc' : 'desc'}, s.id limit 300`).all() as Record<string, string>[]
+    ${where} order by s.submitted_at ${status === 'pending' ? 'asc' : 'desc'}, s.id limit 300`).all() as SubmissionRow[]
   return rows.map(r => ({ ...r, flags: JSON.parse(r.flags || '[]') as string[] }))
 })

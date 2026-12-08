@@ -29,9 +29,11 @@ export default defineNitroPlugin((nitroApp) => {
   })
 
   nitroApp.hooks.hook('error', (error, { event }) => {
-    log('error', 'unhandled error', {
+    const status = (error as { statusCode?: number }).statusCode ?? 500
+    log(status < 500 ? 'warn' : 'error', status < 500 ? 'request refused' : 'unhandled error', {
       requestId: event?.context.requestId,
       path: event ? getRequestURL(event).pathname : undefined,
+      status,
       error: error.message,
     })
   })
