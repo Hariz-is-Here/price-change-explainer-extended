@@ -61,7 +61,7 @@ function labelOf(c: ProductComparison, e: Evidence): string {
 
 function addSubmissions(db: Db, product: string) {
   db.prepare(`insert or ignore into users (id, email, name, role, password_hash, created_at) values (1, 'eval@example.test', 'Eval', 'item_manager', 'x', ?)`).run(new Date().toISOString())
-  const add = db.prepare(`insert into submissions (vendor_id, material, price, currency, per, effective_date, reason, status, submitted_by, submitted_at, decided_by, decided_at)
+  const add = db.prepare(`insert or ignore into submissions (vendor_id, material, price, currency, per, effective_date, reason, status, submitted_by, submitted_at, decided_by, decided_at)
     values (?, ?, ?, ?, ?, ?, ?, 'approved', 1, ?, 1, ?)`)
   const items = db.prepare('select item from bom_lines where product = ? order by position').pluck().all(product) as string[]
   const quotes = db.prepare(`select vendor_id, material, price, currency, per, remark from price_history
@@ -71,8 +71,7 @@ function addSubmissions(db: Db, product: string) {
     if (added >= 2) break
     const q = quotes.get(item, AS_OF) as Record<string, string> | undefined
     if (!q) continue
-    add.run(q.vendor_id, q.material, q.price, q.currency, Number(q.per) || 1, AS_OF, q.remark, '2026-12-08T01:00:00Z', '2026-12-08T02:00:00Z')
-    added++
+    if (add.run(q.vendor_id, q.material, q.price, q.currency, Number(q.per) || 1, AS_OF, q.remark, '2026-12-08T01:00:00Z', '2026-12-08T02:00:00Z').changes) added++
   }
   const c = compareProduct(db, product, AS_OF)!
   const target = c.items.find(i => i.suppliers.length && !i.suppliers.some(s => s.basis === 'submission'))
