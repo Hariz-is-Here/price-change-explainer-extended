@@ -74,7 +74,7 @@ export function openAiAsker(apiKey: string, deadlineSeconds = DEADLINE_SECONDS) 
             max_output_tokens: MAX_OUTPUT_TOKENS,
             store: false,
           }),
-          signal: AbortSignal.timeout(remaining * 1000),
+          signal: AbortSignal.timeout(Math.floor(remaining * 1000)),
         })
         if (!response.ok) {
           lastError = errorText(response.status)
