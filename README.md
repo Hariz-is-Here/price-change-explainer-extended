@@ -85,7 +85,7 @@ Nuxt 4 does both the pages and the server routes, with SQLite as the database. D
 | PR-9 Legacy link | Read-only import of the SAP exports and company files, can run again without doubling. SAP file of approved prices on the item manager page |
 | PR-10 Validation | One zod schema per form, used in the page and again on the server (`shared/validation.ts`). Vue escapes output, no `v-html`. Requests over 100 kB refused |
 | PR-11 Hardening | nuxt-security: content security policy with nonces, no sniffing, no framing, no referrer, rate limit. Origin check on every change. No keys or passwords in logs. `npm audit` has no high or critical in CI |
-| PR-12 AI controls | Server only, 30 second deadline, one retry, answer from code when the AI fails. Per-user hourly limit and a daily cost cap. Prompt versioned in `prompts/`. Only the product's facts are sent, no names or emails of people |
+| PR-12 AI controls | Server only, 90 second deadline, one retry, answer from code when the AI fails. Per-user hourly limit and a daily cost cap. Prompt versioned in `prompts/`. Only the product's facts are sent, no names or emails of people |
 | PR-13 Tests and CI | `npm test` (re-costing, validation, permissions, approval flow, the AI checker), `npm run test:e2e` against the production build, GitHub Actions on every push |
 | PR-14 Usability | Works on a phone and a desktop, labelled fields, plain error messages next to the field, skip link, visible focus, empty and loading states, colour never the only signal |
 | PR-15 Capacity | 20 users, p95 49 ms. See [docs/capacity.md](docs/capacity.md). The AI answer shows a seconds counter and stops at 90 seconds |

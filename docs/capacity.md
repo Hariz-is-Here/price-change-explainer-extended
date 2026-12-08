@@ -25,4 +25,4 @@ The slowest ones (around 0.5 s) are the first page loads right after start, whil
 
 Two limits had to change after the first run. All 20 test users come from one IP address, like a real office behind one router, so the sign-in limit per IP went from 20 to 100 per 15 minutes and the general limit from 300 to 1200 requests per minute. Each account still locks after 5 wrong passwords.
 
-The AI answer has its own limit: a 30 second deadline, then the answer from code is shown with the reason. The page shows a counter in seconds while it waits.
+The AI answer has its own limit: a 90 second deadline, then the answer from code is shown with the reason. The page shows a counter in seconds while it waits.
