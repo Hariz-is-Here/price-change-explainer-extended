@@ -8,7 +8,7 @@ import { readValidBody } from '../../utils/validate'
 
 export default defineEventHandler(async (event) => {
   const ip = getRequestIP(event, { xForwardedFor: true }) ?? 'unknown'
-  if (overLimit(`login:${ip}`, 20, 15 * 60 * 1000)) {
+  if (overLimit(`login:${ip}`, 100, 15 * 60 * 1000)) {
     throw createError({ statusCode: 429, statusMessage: 'Too many sign-in attempts from this computer. Wait 15 minutes and try again.' })
   }
   const { email, password } = await readValidBody(event, loginSchema)

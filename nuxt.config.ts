@@ -39,7 +39,7 @@ export default defineNuxtConfig({
       strictTransportSecurity: false,
     },
     rateLimiter: {
-      tokensPerInterval: 300,
+      tokensPerInterval: 1200,
       interval: 60000,
     },
     requestSizeLimiter: {
